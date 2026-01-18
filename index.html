@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>destrava.hub | Vitrines Digitais de Alto Padrão</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #000000;
+            --accent: #B59410;
+            --bg: #ffffff;
+            --text: #0a0a0a;
+            --text-dim: #52525b;
+            --border: #e4e4e7;
+            --whatsapp: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
+
+        .urgency-bar {
+            background: var(--accent);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -2px; text-transform: lowercase; }
+        .logo span { color: var(--accent); }
+
+        .hero {
+            padding: 140px 8% 100px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, #f9f9fb 0%, #ffffff 70%);
+        }
+
+        .hero h1 { 
+            font-size: clamp(3rem, 10vw, 6rem); 
+            font-weight: 900; 
+            line-height: 0.95; 
+            letter-spacing: -5px; 
+            margin-bottom: 30px; 
+        }
+
+        .hero h1 span { color: var(--accent); font-style: italic; font-weight: 400; }
+        .hero p { font-size: 1.25rem; color: var(--text-dim); max-width: 750px; margin: 0 auto 50px; }
+
+        /* SEÇÃO SOBRE (A HISTÓRIA) */
+        .about-section {
+            padding: 100px 8%;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .about-container {
+            max-width: 900px;
+            border-left: 4px solid var(--accent);
+            padding: 40px 60px;
+            background: #f9f9fb;
+            border-radius: 0 40px 40px 0;
+        }
+
+        .about-container h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .about-text strong { color: var(--primary); }
+
+        /* SERVIÇOS */
+        .services-section { padding: 100px 8%; background: #000; color: #fff; border-radius: 60px 60px 0 0; }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: #111;
+            padding: 60px 40px;
+            border-radius: 40px;
+            border: 1px solid #222;
+            transition: 0.4s;
+        }
+
+        .service-card:hover { border-color: var(--accent); transform: translateY(-10px); }
+
+        .service-card h3 { font-size: 2rem; font-weight: 900; margin-bottom: 20px; color: var(--accent); }
+        
+        .feature-list { list-style: none; margin: 25px 0; text-align: left; }
+        .feature-list li { margin-bottom: 12px; font-size: 0.9rem; color: #aaa; display: flex; align-items: center; gap: 10px; }
+        .feature-list li::before { content: '✓'; color: var(--accent); font-weight: 900; }
+
+        .btn-gold {
+            background: var(--accent);
+            color: white;
+            padding: 25px 60px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 900;
+            display: inline-block;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            animation: pulse-gold 2.5s infinite;
+        }
+
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(181, 148, 16, 0.6); }
+            70% { box-shadow: 0 0 0 20px rgba(181, 148, 16, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(181, 148, 16, 0); }
+        }
+
+        .btn-gold:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        .whatsapp-fixed {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: var(--whatsapp);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+            transition: 0.4s;
+            text-decoration: none;
+        }
+
+        .whatsapp-fixed:hover { transform: scale(1.1) rotate(15deg); }
+
+        footer { padding: 120px 8% 60px; background: #000; color: #fff; text-align: center; }
+        .footer-logo { font-size: 2rem; font-weight: 900; margin-bottom: 20px; text-transform: lowercase; }
+    </style>
+</head>
+<body>
+
+<div class="urgency-bar">Atenção: Abertura de novos projetos mundiais com vagas limitadas.</div>
+
+<header>
+    <div class="logo">destrava<span>.hub</span></div>
+    <nav style="display: flex; gap: 30px; align-items: center;">
+        <a href="#historia" style="text-decoration:none; color:black; font-weight:800; font-size:0.75rem; text-transform: uppercase;">Nossa História</a>
+        <a href="https://wa.me/5522999705513" style="text-decoration:none; color:white; background:black; font-weight:900; font-size:0.75rem; padding:12px 25px; border-radius:50px;">WHATSAPP</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <span style="font-weight: 900; text-transform: uppercase; letter-spacing: 6px; color: var(--accent); font-size: 0.8rem; display: block; margin-bottom: 20px;">Do Rio de Janeiro para o Mundo</span>
+        <h1>Pare de ser invisível. <br>Venda como uma <span>Lenda</span>.</h1>
+        <p>A <strong>destrava.hub</strong> transforma marcas comuns em referências mundiais através de vitrines digitais de alto luxo.</p>
+        <a href="https://wa.me/5522999705513" class="btn-gold">Garantir meu posicionamento agora →</a>
+    </section>
+
+    <section class="about-section" id="historia">
+        <div class="about-container">
+            <h2>Por que a <span style="color: var(--accent);">destrava</span> existe?</h2>
+            <div class="about-text">
+                <p>Muitos profissionais possuem um talento impecável no mundo físico, mas são "invisíveis" no digital. Eu sei disso porque <strong>eu vivi esse problema no meu primeiro comércio.</strong></p>
+                <br>
+                <p>Eu sentia na pele a frustração de entregar um serviço de excelência no balcão, mas ver minha marca travada na internet por causa de arquivos pesados, PDFs obsoletos e uma comunicação amadora que não passava confiança.</p>
+                <br>
+                <p>Foi dessa dificuldade real que nasceu a <strong>destrava.hub</strong>. Percebi que o mercado não precisava de apenas mais um site, mas de um núcleo de inteligência focado em traduzir a sofisticação do atendimento presencial para a tela do celular.</p>
+                <br>
+                <p>Hoje, nossa missão é eliminar a bagunça digital. Quando uma cliente acessa seu hub, ela não está apenas vendo preços; ela está experimentando o primeiro passo do luxo e da autoridade que você representa. <strong>Nós destravamos a sua vitrine para que você foque no que faz de melhor: sua arte.</strong></p>
+            </div>
+            <a href="https://wa.me/5522999705513?text=Olá Luan, li sua história e quero destravar meu negócio!" style="color: black; font-weight: 900; text-decoration: underline; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Falar direto com o Luan →</a>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+            <h2 style="font-size: 3.5rem; font-weight: 900; letter-spacing: -2px; line-height: 1.1;">Soluções de <span style="color: var(--accent);">Elite</span></h2>
+        </div>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>Vitrines de Elite</h3>
+                <p style="color: #666;">Para Lash Designers, Nails e Estética de Alto Padrão.</p>
+                <ul class="feature-list">
+                    <li>Design Editorial (Padrão de Revista)</li>
+                    <li>Otimização Ultra-Rápida</li>
+                    <li>Botões de Agendamento Magnéticos</li>
+                    <li>Página 100% Personalizada</li>
+                </ul>
+                <a href="https://wa.me/5522999705513" style="color: var(--accent); font-weight: 900; text-decoration: none; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;">Saber Mais →</a>
+            </div>
+
+            <div class="service-card">
+                <h3>Lojas de Conversão</h3>
+                <p style="color: #666;">O modelo "Yas.Store": rápido e focado em lucro.</p>
+                <ul class="feature-list">
+                    <li>Checkout Descomplicado</li>
+                    <li>Foco em Desejo de Compra</li>
+                    <li>Integração Direta WhatsApp/Pix</li>
+                    <li>Pronta para Anúncios (Tráfego)</li>
+                </ul>
+                <a href="https://wa.me/5522999705513" style="color: var(--accent); font-weight: 900; text-decoration: none; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;">Quero Vender →</a>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 140px 8%; text-align: center; background: white;">
+        <h2 style="font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; letter-spacing: -3px; margin-bottom: 40px;">Sua jornada para o topo começa aqui.</h2>
+        <a href="https://wa.me/5522999705513" class="btn-gold" style="padding: 30px 80px; font-size: 1.1rem;">Quero garantir minha vitrine</a>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-logo">destrava<span>.hub</span></div>
+    <p style="opacity: 0.5; font-size: 0.8rem;">Rio de Janeiro Base • Global Reach • © 2026</p>
+</footer>
+
+<a href="https://wa.me/5522999705513" class="whatsapp-fixed" target="_blank">
+    <svg width="40" height="40" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+</body>
+</html>
